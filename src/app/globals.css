@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f3f4f1;
+  --surface: #fffcf7;
+  --surface-hover: #f0efe8;
+  --ink: #1f2420;
+  --ink-muted: #5c635c;
+  --ink-faint: #8a9188;
+  --line: #d5d8d0;
+  --accent: #5f6f4f;
+  --accent-ink: #f7f8f4;
+  --danger: #8b3a3a;
+  --danger-soft: #f7eaea;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-body: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  --bg: #161915;
+  --surface: #1f241f;
+  --surface-hover: #2a302a;
+  --ink: #eef0ea;
+  --ink-muted: #a7aea4;
+  --ink-faint: #7a8178;
+  --line: #343a33;
+  --accent: #9aaa84;
+  --accent-ink: #182016;
+  --danger: #e09a9a;
+  --danger-soft: #3a2424;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, color-mix(in oklab, var(--accent) 12%, transparent), transparent 60%),
+    radial-gradient(900px 400px at 90% 0%, color-mix(in oklab, var(--accent) 8%, transparent), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.staff-motif {
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 18%,
+      color-mix(in oklab, var(--line) 55%, transparent) 18.5%,
+      transparent 19%,
+      transparent 34%,
+      color-mix(in oklab, var(--line) 45%, transparent) 34.5%,
+      transparent 35%,
+      transparent 50%,
+      color-mix(in oklab, var(--line) 35%, transparent) 50.5%,
+      transparent 51%,
+      transparent 66%,
+      color-mix(in oklab, var(--line) 28%, transparent) 66.5%,
+      transparent 67%
+    );
+  opacity: 0.35;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.flow-pulse {
+  animation: flow-pulse 1.6s ease-in-out infinite;
+}
+
+.note-focus {
+  animation: note-enter 420ms ease-out;
+}
+
+@keyframes flow-pulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes note-enter {
+  from {
+    opacity: 0.35;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-pulse,
+  .note-focus {
+    animation: none;
+  }
+}
+
+html[data-motion="off"] .flow-pulse,
+html[data-motion="off"] .note-focus {
+  animation: none;
+}
+
+.letter-sheet {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface) 92%, var(--accent)) 0%,
+      var(--surface) 18%
+    );
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

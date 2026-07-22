@@ -1,0 +1,25 @@
+export const FOUNDER_LETTER = {
+  title: "A Letter from the Founder",
+  paragraphs: [
+    "I built RhythmOS because the usual way of organizing life never felt natural to me.",
+    "Most productivity tools ask us to turn our lives into lists, deadlines, priorities, and carefully arranged blocks of time. Before we can begin the work itself, we are expected to become managers of our own attention.",
+    "Sometimes, maintaining the system becomes another task.",
+    "I wanted to explore a different way.",
+    "Life does not always move according to a schedule. Our energy changes. Priorities shift. Some moments call for focus, while others call for rest. Progress is rarely a perfectly straight line.",
+    "It feels more like music.",
+    "There are notes that deserve our attention, rests that give us space, and rhythms that help us continue moving. A day does not need to be controlled perfectly. It can be composed, experienced, and adjusted as it unfolds.",
+    "That is the idea behind RhythmOS.",
+    "You should not need to organize every detail of your life before you can begin. Tell RhythmOS what is on your mind and what you hope to move forward. It will help you shape those thoughts into a rhythm—one note at a time.",
+    "The rhythm is never a command. It is a suggestion.",
+    "You can change it, slow it down, carry something forward, or choose a different direction. An unfinished note is not a failure. Adjusting the composition is part of the process.",
+    "RhythmOS is not about maximizing every hour.",
+    "It is about finding a pace that helps you move with intention, without forcing your life into a structure that does not fit.",
+    "I hope it helps you spend less time managing your days—and more time living them.",
+  ],
+  closingLines: [
+    "Your life is not a timetable to manage.",
+    "It is a rhythm to compose.",
+  ],
+  signature: "Steven",
+  role: "Founder of RhythmOS",
+} as const;
